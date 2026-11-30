@@ -149,6 +149,22 @@
       font-size: 0.88em;
       color: #0f172a;
     }
+    ol.ref-list {
+      margin: 0.5rem 0 0 0;
+      padding-left: 1.5rem;
+    }
+    ol.ref-list li {
+      margin-bottom: 0.65rem;
+      color: var(--text);
+    }
+    a.cite-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    a.cite-link:hover {
+      text-decoration: underline;
+    }
     footer {
       text-align: center;
       color: var(--muted);
@@ -178,6 +194,7 @@
       <li><a href="#sec-audio">5. Acoustic &amp; Spoken Content Modalities (5 Channels)</a></li>
       <li><a href="#sec-sync">6. Video-Level Cross-Modal Synchronization &amp; Regression Predictors</a></li>
       <li><a href="#sec-broll">7. Prescriptive Diagnosis &amp; Constrained B-Roll Scheduler</a></li>
+      <li><a href="#sec-refs">8. References</a></li>
     </ul>
   </nav>
 
@@ -185,7 +202,7 @@
   <section class="card" id="sec-overview">
     <h2>1. Tensor Architecture &amp; Index Conventions</h2>
     <p>
-      Each standardized vertical video $i \in \{1, \dots, N\}$ ($720 \times 1280$ resolution, resampled at $30\,\text{fps}$ and $16\,\text{kHz}$ mono audio) is partitioned into non-overlapping $1$-second windows $t \in \{1, \dots, T_i\}$ (capped at $T_{\max} = 120\,\text{s}$). For each second $t$, the extraction pipeline constructs a $33$-dimensional multimodal feature vector $\mathbf{x}_i(t) \in \mathbb{R}^{33}$:
+      In digital health communication, clinical protocols and preventive wellness regimens operate as prototypical <strong>credence goods</strong> <a class="cite-link" href="#ref-darby1973">[1,</a> <a class="cite-link" href="#ref-dulleck2006">2]</a> whose efficacy cannot be readily verified by viewers upon consumption, making observable delivery signals decisive for audience trust and retention. To quantify these signals systematically, each standardized vertical video $i \in \{1, \dots, N\}$ ($720 \times 1280$ resolution, resampled at $30\,\text{fps}$ and $16\,\text{kHz}$ mono audio) is partitioned into non-overlapping $1$-second windows $t \in \{1, \dots, T_i\}$ (capped at $T_{\max} = 120\,\text{s}$). For each second $t$, the extraction pipeline constructs a $33$-dimensional multimodal feature vector $\mathbf{x}_i(t) \in \mathbb{R}^{33}$:
     </p>
     <div class="formula-box">
       $$
@@ -230,7 +247,7 @@
 
     <h3>2.1 Follower-Debiased Video Quality Score ($Q_i$)</h3>
     <p>
-      To construct a scale-invariant ground-truth label across creators of varying follower counts, we first compute a composite engagement index $Y_i$ weighting active user endorsements (comments and shares) more heavily than passive plays:
+      To construct a scale-invariant ground-truth label across creators of varying follower counts, we first compute a composite engagement index $Y_i$ assigning progressively higher weights to active user participation and sharing endorsements relative to passive consumption, consistent with user-generated media engagement hierarchies <a class="cite-link" href="#ref-shao2009">[3]</a>:
     </p>
     <div class="formula-box">
       $$
@@ -540,6 +557,22 @@
       \end{cases}
       $$
     </div>
+  </section>
+
+  <!-- Section 8: References -->
+  <section class="card" id="sec-refs">
+    <h2>8. References</h2>
+    <ol class="ref-list">
+      <li id="ref-darby1973">
+        Darby, M. R., &amp; Karni, E. (1973). Free competition and the optimal amount of fraud. <em>The Journal of Law and Economics</em>, 16(1), 67&ndash;88.
+      </li>
+      <li id="ref-dulleck2006">
+        Dulleck, U., &amp; Kerschbamer, R. (2006). On doctors, mechanics, and computer specialists: The economics of credence goods. <em>Journal of Economic Literature</em>, 44(1), 5&ndash;42.
+      </li>
+      <li id="ref-shao2009">
+        Shao, G. (2009). Understanding the appeal of user-generated media: A uses and gratification perspective. <em>Internet Research</em>, 19(1), 7&ndash;25.
+      </li>
+    </ol>
   </section>
 
 </main>
