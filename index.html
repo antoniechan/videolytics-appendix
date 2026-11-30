@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Appendix: Videolytics-Health Multimodal Feature Definitions &amp; Formulations</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f4c81;
+      --accent-soft: #eff6ff;
+      --tag-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #0f4c81 100%);
+      color: #ffffff;
+      padding: 3rem 1.5rem;
+      border-bottom: 4px solid #38bdf8;
+    }
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    header h1 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    header p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 1.02rem;
+    }
+    nav.toc {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin: 1.75rem auto;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    nav.toc h2 {
+      margin: 0 0 0.75rem 0;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+    nav.toc ul {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 0.4rem 1.5rem;
+    }
+    nav.toc a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav.toc a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    section.card h2 {
+      margin-top: 0;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid var(--accent-soft);
+      color: var(--accent);
+      font-size: 1.35rem;
+    }
+    section.card h3 {
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: #0f172a;
+      font-size: 1.12rem;
+    }
+    .formula-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.9rem 1.2rem;
+      margin: 0.9rem 0;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.93rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.85rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background-color: #f1f5f9;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    tr:nth-child(even) td {
+      background-color: #fcfdfe;
+    }
+    code {
+      background: var(--tag-bg);
+      padding: 0.12rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.88em;
+      color: #0f172a;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 2rem 1rem 3rem 1rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>Online Technical Appendix: Videolytics-Health</h1>
+    <p>Complete Mathematical Formulations of the 33-Dimensional Second-Level Multimodal Features, Quality Targets, Cross-Modal Synchronization, and Constrained B-Roll Scheduler</p>
+  </div>
+</header>
+
+<main class="container">
+
+  <nav class="toc">
+    <h2>Contents</h2>
+    <ul>
+      <li><a href="#sec-overview">1. Tensor Architecture &amp; Index Conventions</a></li>
+      <li><a href="#sec-target">2. Debiased Video Quality Target ($Q_i$) &amp; Engagement Ratios</a></li>
+      <li><a href="#sec-visual">3. Macroscopic Visual Modality (8 Channels)</a></li>
+      <li><a href="#sec-qc">4. Microscopic Quasi-Conformal Facial Kinematics (20 Channels)</a></li>
+      <li><a href="#sec-audio">5. Acoustic &amp; Spoken Content Modalities (5 Channels)</a></li>
+      <li><a href="#sec-sync">6. Video-Level Cross-Modal Synchronization &amp; Regression Predictors</a></li>
+      <li><a href="#sec-broll">7. Prescriptive Diagnosis &amp; Constrained B-Roll Scheduler</a></li>
+    </ul>
+  </nav>
+
+  <!-- Section 1 -->
+  <section class="card" id="sec-overview">
+    <h2>1. Tensor Architecture &amp; Index Conventions</h2>
+    <p>
+      Each standardized vertical video $i \in \{1, \dots, N\}$ ($720 \times 1280$ resolution, resampled at $30\,\text{fps}$ and $16\,\text{kHz}$ mono audio) is partitioned into non-overlapping $1$-second windows $t \in \{1, \dots, T_i\}$ (capped at $T_{\max} = 120\,\text{s}$). For each second $t$, the extraction pipeline constructs a $33$-dimensional multimodal feature vector $\mathbf{x}_i(t) \in \mathbb{R}^{33}$:
+    </p>
+    <div class="formula-box">
+      $$
+      \mathbf{x}_i(t) = \Big[\, \underbrace{\mathbf{x}_i^{\text{vis}}(t)}_{\mathbb{R}^{8}}, \;\; \underbrace{\mathbf{x}_i^{\text{QC}}(t)}_{\mathbb{R}^{20}}, \;\; \underbrace{\mathbf{x}_i^{\text{aud-sem}}(t)}_{\mathbb{R}^{5}} \,\Big]^\top \in \mathbb{R}^{33}.
+      $$
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Channel Indices</th>
+          <th>Modality Block</th>
+          <th>Dim</th>
+          <th>Summary of Features</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>0 .. 7</code></td>
+          <td>Macroscopic Visual Lighting &amp; Color</td>
+          <td>8</td>
+          <td>Colorfulness, luminance, facial RMS contrast, sharpness, saturation, skin warmth, foreground&ndash;background contrast, global contrast</td>
+        </tr>
+        <tr>
+          <td><code>8 .. 27</code></td>
+          <td>Microscopic Quasi-Conformal Facial Kinematics</td>
+          <td>20</td>
+          <td>5 anatomical ROIs &times; 4 statistics ($\mu_r^{\text{mean}}, \mu_r^{\text{P90}}, d_{T,r}^{\text{mean}}, d_{T,r}^{\text{P90}}$)</td>
+        </tr>
+        <tr>
+          <td><code>28 .. 32</code></td>
+          <td>Acoustic &amp; Spoken Content Channels</td>
+          <td>5</td>
+          <td>Mean prosodic energy, acoustic saliency pulse, semantic intensity, 5s hook semantic intensity, prosodic pacing dispersion</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 2 -->
+  <section class="card" id="sec-target">
+    <h2>2. Debiased Video Quality Target ($Q_i$) &amp; Engagement Ratios</h2>
+
+    <h3>2.1 Follower-Debiased Video Quality Score ($Q_i$)</h3>
+    <p>
+      To construct a scale-invariant ground-truth label across creators of varying follower counts, we first compute a composite engagement index $Y_i$ weighting active user endorsements (comments and shares) more heavily than passive plays:
+    </p>
+    <div class="formula-box">
+      $$
+      Y_i = 0.45 \cdot Z\!\left(\ln(1 + \text{Plays}_i)\right) + 0.55 \cdot Z\!\left(\ln(1 + \text{Likes}_i + 3 \cdot \text{Comments}_i + 5 \cdot \text{Shares}_i)\right),
+      $$
+    </div>
+    <p>
+      where $Z(u_i) = (u_i - \bar{u}) / s_u$ denotes sample-wide z-score standardization. Next, $Y_i$ is regressed via ordinary least squares (OLS) on standardized log-follower count $x_i = Z(\ln(1 + \text{Followers}_i))$ and its quadratic term $x_i^2$:
+    </p>
+    <div class="formula-box">
+      $$
+      Y_i = \gamma_0 + \gamma_1 x_i + \gamma_2 x_i^2 + e_i, \qquad e_i = Y_i - \hat{Y}_i.
+      $$
+    </div>
+    <p>
+      The standardized scale-debiased residual $Z(e_i)$ is mapped via empirical percentile ranking onto the $[0, 100]$ video quality score $Q_i$:
+    </p>
+    <div class="formula-box">
+      $$
+      Q_i = \frac{100}{N} \sum_{m=1}^{N} \mathbb{I}\!\left(Z(e_m) \le Z(e_i)\right) \in [0, 100].
+      $$
+    </div>
+    <p>
+      For multi-class prediction, videos are partitioned into $\textsc{Bad}$ ($Q_i \le 25$, bottom $25\%$, $n=750$), $\textsc{Neutral}$ ($25 &lt; Q_i &lt; 75$, middle $50\%$, $n=1{,}500$), and $\textsc{Good}$ ($Q_i \ge 75$, top $25\%$, $n=750$).
+    </p>
+
+    <h3>2.2 Relative Behavioral Engagement Ratios (Regression Dependent Variables)</h3>
+    <p>
+      To isolate distinct stages of viewer conversion in Table 1, we evaluate five log-transformed engagement ratios ($\ln(1 + \text{Ratio}_i)$):
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Symbol</th>
+          <th>Metric Name</th>
+          <th>Definition</th>
+          <th>Behavioral Mechanism</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>$\text{VFR}_i$</td>
+          <td>View-to-Follower Ratio</td>
+          <td>$\text{Plays}_i / \max(1, \text{Followers}_i)$</td>
+          <td>Algorithmic out-of-network discovery and reach</td>
+        </tr>
+        <tr>
+          <td>$\text{ERV}_i$</td>
+          <td>Engagement-to-View Ratio</td>
+          <td>$(\text{Likes}_i + \text{Comments}_i + \text{Shares}_i) / \max(1, \text{Plays}_i)$</td>
+          <td>Overall viewer interaction rate per impression</td>
+        </tr>
+        <tr>
+          <td>$\text{CLR}_i$</td>
+          <td>Comment-to-Like Ratio</td>
+          <td>$\text{Comments}_i / \max(1, \text{Likes}_i)$</td>
+          <td>Deliberative cognitive discussion and debate</td>
+        </tr>
+        <tr>
+          <td>$\text{SRV}_i$</td>
+          <td>Share-to-View Ratio</td>
+          <td>$\text{Shares}_i / \max(1, \text{Plays}_i)$</td>
+          <td>Perceived utility and interpersonal social transmission</td>
+        </tr>
+        <tr>
+          <td>$\text{SLR}_i$</td>
+          <td>Share-to-Like Ratio</td>
+          <td>$\text{Shares}_i / \max(1, \text{Likes}_i)$</td>
+          <td>Actionable utility value relative to passive approval</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Section 3 -->
+  <section class="card" id="sec-visual">
+    <h2>3. Macroscopic Visual Modality (8 Channels: <code>vis_dim_0..7</code>)</h2>
+    <p>
+      For each $1$-second window $t$ containing frames $f \in \mathcal{F}_t$, let $I_f(p,q) = (R_f, G_f, B_f)$ denote the RGB pixel values at spatial coordinate $(p,q) \in \{1,\dots,H\} \times \{1,\dots,W\}$, $Y_f(p,q)$ denote grayscale luminance, and $\Omega_{\text{face}}(f)$ denote the detected facial bounding region. All frame-level metrics are averaged over $f \in \mathcal{F}_t$.
+    </p>
+
+    <h3>Channel 0: Opponent-Channel Colorfulness $C_{\text{color}}(t)$</h3>
+    <p>Following Hasler and S&uuml;sstrunk's perceptual colorfulness metric, define opponent color channels $rg_f = R_f - G_f$ and $yb_f = \tfrac{1}{2}(R_f + G_f) - B_f$:</p>
+    <div class="formula-box">
+      $$
+      C_{\text{color}}(t) = \frac{1}{|\mathcal{F}_t|} \sum_{f \in \mathcal{F}_t} \left( \sqrt{\sigma^2(rg_f) + \sigma^2(yb_f)} + 0.3 \sqrt{\mu^2(rg_f) + \mu^2(yb_f)} \right).
+      $$
+    </div>
+
+    <h3>Channel 1: Global Luminance $L_{\text{lum}}(t)$</h3>
+    <div class="formula-box">
+      $$
+      L_{\text{lum}}(t) = \frac{1}{|\mathcal{F}_t| HW} \sum_{f \in \mathcal{F}_t} \sum_{p,q} Y_f(p,q), \qquad Y_f = 0.299 R_f + 0.587 G_f + 0.114 B_f.
+      $$
+    </div>
+
+    <h3>Channel 2: Facial Root-Mean-Square (RMS) Contrast $\sigma_{\text{face}}(t)$</h3>
+    <p>Quantifies harsh directional shadows versus soft key lighting across the speaker's face $\Omega_{\text{face}}(f)$:</p>
+    <div class="formula-box">
+      $$
+      \sigma_{\text{face}}(t) = \frac{1}{|\mathcal{F}_t|} \sum_{f \in \mathcal{F}_t} \frac{1}{255} \sqrt{ \frac{1}{|\Omega_{\text{face}}(f)|} \sum_{(p,q) \in \Omega_{\text{face}}(f)} \left( Y_f(p,q) - \bar{Y}_{\text{face}, f} \right)^2 }.
+      $$
+    </div>
+
+    <h3>Channel 3: Perceptual Sharpness $S_{\text{sharp}}(t)$</h3>
+    <p>Measured via the normalized variance of the discrete $3 \times 3$ Laplacian operator $\nabla^2 Y_f$:</p>
+    <div class="formula-box">
+      $$
+      S_{\text{sharp}}(t) = \frac{1}{|\mathcal{F}_t|} \sum_{f \in \mathcal{F}_t} \operatorname{clip}\!\left( \frac{\operatorname{Var}(\nabla^2 Y_f)}{500}, \, 0, \, 2 \right).
+      $$
+    </div>
+
+    <h3>Channel 4: Mean HSV Saturation $S_{\text{sat}}(t)$</h3>
+    <p>Let $S^{\text{HSV}}_f(p,q) \in [0, 255]$ denote the saturation channel in HSV color space:</p>
+    <div class="formula-box">
+      $$
+      S_{\text{sat}}(t) = \frac{1}{|\mathcal{F}_t| HW} \sum_{f \in \mathcal{F}_t} \sum_{p,q} \frac{S^{\text{HSV}}_f(p,q)}{255}.
+      $$
+    </div>
+
+    <h3>Channel 5: Skin Complexion Warmth $W_{\text{skin}}(t)$</h3>
+    <p>Evaluated in the $\text{YCrCb}$ chrominance space over the facial region $\Omega_{\text{face}}(f)$ to capture healthy, warm skin tone rendering:</p>
+    <div class="formula-box">
+      $$
+      W_{\text{skin}}(t) = \frac{1}{|\mathcal{F}_t|} \sum_{f \in \mathcal{F}_t} \frac{1}{|\Omega_{\text{face}}(f)|} \sum_{(p,q) \in \Omega_{\text{face}}(f)} \left( \text{Cr}_f(p,q) - \text{Cb}_f(p,q) \right).
+      $$
+    </div>
+
+    <h3>Channel 6: Foreground&ndash;Background Luminance Separation $C_{\text{fg}}(t)$</h3>
+    <p>Using central subject mask $\Omega_{\text{fg}}$ (or segmented foreground speaker mask) and background complement $\Omega_{\text{bg}} = \Omega \setminus \Omega_{\text{fg}}$, Michelson luminance contrast is defined as:</p>
+    <div class="formula-box">
+      $$
+      C_{\text{fg}}(t) = \frac{1}{|\mathcal{F}_t|} \sum_{f \in \mathcal{F}_t} \frac{\left| \bar{Y}_{\text{fg}, f} - \bar{Y}_{\text{bg}, f} \right|}{\bar{Y}_{\text{fg}, f} + \bar{Y}_{\text{bg}, f} + \epsilon}, \qquad \epsilon = 10^{-5}.
+      $$
+    </div>
+
+    <h3>Channel 7: Global Frame Contrast $C_{\text{glob}}(t)$</h3>
+    <div class="formula-box">
+      $$
+      C_{\text{glob}}(t) = \frac{1}{|\mathcal{F}_t|} \sum_{f \in \mathcal{F}_t} \frac{\operatorname{Std}(Y_f)}{255}.
+      $$
+    </div>
+  </section>
+
+  <!-- Section 4 -->
+  <section class="card" id="sec-qc">
+    <h2>4. Microscopic Quasi-Conformal Facial Kinematics (20 Channels: <code>roi_dim_8..27</code>)</h2>
+
+    <h3>4.1 Pose-Invariant Cranial Alignment</h3>
+    <p>
+      At each frame $\tau$, MediaPipe extracts $468$ three-dimensional facial landmarks $\mathbf{P}(\tau) \in \mathbb{R}^{468 \times 3}$. To remove rigid head rotation, translation, and camera distance scaling without attenuating non-rigid facial expressions, each frame is aligned to a canonical template $\mathbf{P}_0$ using rigid cranial anchor vertices $\mathcal{V}_{\text{rigid}}$ (nasal bridge, upper orbital rims, and temples) via Orthogonal Procrustes / Singular Value Decomposition (SVD):
+    </p>
+    <div class="formula-box">
+      $$
+      \min_{s &gt; 0, \, \mathbf{R} \in SO(3), \, \mathbf{t} \in \mathbb{R}^3} \sum_{v \in \mathcal{V}_{\text{rigid}}} \left\| s\,\mathbf{R}\mathbf{p}_v(\tau) + \mathbf{t} - \mathbf{p}_{v,0} \right\|_2^2 \implies \tilde{\mathbf{p}}_v(\tau) = s^*\mathbf{R}^*\mathbf{p}_v(\tau) + \mathbf{t}^*.
+      $$
+    </div>
+
+    <h3>4.2 Beltrami Coefficient &amp; Teichm&uuml;ller Distortion on Triangular Mesh Facets</h3>
+    <p>
+      Projecting aligned vertices onto the frontal plane $z = u + \mathrm{i}v \in \mathbb{C}$, each Delaunay mesh triangle $T_k = (z_1, z_2, z_3)$ undergoes a piecewise-affine mapping $f_\tau(z) = \alpha_k(\tau) z + \beta_k(\tau) \bar{z} + \gamma_k(\tau)$ from reference state $T_k^{(0)}$ to frame $\tau$. Using Wirtinger derivatives $\partial_z f_\tau = \alpha_k(\tau)$ and $\partial_{\bar{z}} f_\tau = \beta_k(\tau)$, the complex <strong>Beltrami coefficient</strong> $\mu(T_k, \tau)$ and pose-invariant <strong>Teichm&uuml;ller distortion</strong> $d_T(T_k, \tau)$ are computed as:
+    </p>
+    <div class="formula-box">
+      $$
+      \mu(T_k, \tau) = \frac{\partial_{\bar{z}} f_\tau}{\partial_z f_\tau} = \frac{\beta_k(\tau)}{\alpha_k(\tau)}, \qquad |\mu(T_k, \tau)| &lt; 1,
+      $$
+      $$
+      K(T_k, \tau) = \frac{1 + |\mu(T_k, \tau)|}{1 - |\mu(T_k, \tau)|} \ge 1, \qquad d_T(T_k, \tau) = \frac{1}{2} \ln K(T_k, \tau) = \operatorname{artanh}\!\left(|\mu(T_k, \tau)|\right).
+      $$
+    </div>
+    <p>
+      Geometrically, $|\mu(T_k, \tau)|$ measures local anisotropic skin shear (eccentricity of the infinitesimal strain ellipse), while $d_T(T_k, \tau)$ is the hyperbolic Teichm&uuml;ller metric invariant to conformal scaling and rotation.
+    </p>
+
+    <h3>4.3 Anatomical Region Aggregation ($5 \text{ Regions} \times 4 \text{ Statistics} = 20 \text{ Features}$)</h3>
+    <p>
+      Mesh triangles are partitioned into five anatomical regions $r \in \{\text{brow}, \text{eye}, \text{naso}, \text{mouth}, \text{global}\}$:
+    </p>
+    <ul>
+      <li><strong>Brow / Forehead ($\mathcal{T}_{\text{brow}}$):</strong> Corrugator and frontalis dynamics (cognitive emphasis and concern).</li>
+      <li><strong>Periorbital Eyes ($\mathcal{T}_{\text{eye}}$):</strong> Orbicularis oculi / Duchenne smile micro-contractions.</li>
+      <li><strong>Nasolabial Fold ($\mathcal{T}_{\text{naso}}$):</strong> Mid-face levator labii and cheek shear during expressive articulation.</li>
+      <li><strong>Mouth / Zygomaticus ($\mathcal{T}_{\text{mouth}}$):</strong> Lip aperture and zygomaticus major smile kinematics.</li>
+      <li><strong>Global Face ($\mathcal{T}_{\text{global}}$):</strong> Holistic craniofacial mesh strain across all valid facial triangles.</li>
+    </ul>
+    <p>
+      For each region $r$ and frame $\tau$, let $\bar{\mu}_r(\tau) = \frac{1}{|\mathcal{T}_r|} \sum_{T_k \in \mathcal{T}_r} |\mu(T_k, \tau)|$ and $\bar{d}_{T,r}(\tau) = \frac{1}{|\mathcal{T}_r|} \sum_{T_k \in \mathcal{T}_r} d_T(T_k, \tau)$. Across all frames $\tau \in \mathcal{F}_t$ within second $t$, we extract four summary statistics per region:
+    </p>
+    <div class="formula-box">
+      $$
+      \begin{aligned}
+      \mu_r^{\text{mean}}(t) &= \frac{1}{|\mathcal{F}_t|} \sum_{\tau \in \mathcal{F}_t} \bar{\mu}_r(\tau), &
+      \mu_r^{\text{P90}}(t) &= \operatorname{Percentile}_{90}\!\left(\{\bar{\mu}_r(\tau)\}_{\tau \in \mathcal{F}_t}\right), \\
+      d_{T,r}^{\text{mean}}(t) &= \frac{1}{|\mathcal{F}_t|} \sum_{\tau \in \mathcal{F}_t} \bar{d}_{T,r}(\tau), &
+      d_{T,r}^{\text{P90}}(t) &= \operatorname{Percentile}_{90}\!\left(\{\bar{d}_{T,r}(\tau)\}_{\tau \in \mathcal{F}_t}\right).
+      \end{aligned}
+      $$
+    </div>
+  </section>
+
+  <!-- Section 5 -->
+  <section class="card" id="sec-audio">
+    <h2>5. Acoustic &amp; Spoken Content Modalities (5 Channels: <code>aud_dim_28..32</code>)</h2>
+    <p>
+      Raw $16\,\text{kHz}$ audio is converted into $64$-bin log-mel spectrograms ($25\,\text{ms}$ Hann window, $10\,\text{ms}$ hop) and encoded via a channel-adapted ResNet-18 backbone into acoustic texture features $\mathbf{A}_{\text{texture}}(t)$. To prevent background room noise during intentional pauses from inflating vocal activity, $\mathbf{A}_{\text{texture}}(t)$ is physically gated by normalized vocal-band energy $E_{\text{core}}(t)$ ($300\text{--}3{,}400\,\text{Hz}$):
+    </p>
+    <div class="formula-box">
+      $$
+      \tilde{E}_{\text{core}}(t) = \frac{E_{\text{core}}(t) - \min_{t'} E_{\text{core}}(t')}{\max_{t'} E_{\text{core}}(t') - \min_{t'} E_{\text{core}}(t') + \epsilon}, \qquad \mathbf{a}(t) = \mathbf{A}_{\text{texture}}(t) \odot \tilde{E}_{\text{core}}(t).
+      $$
+    </div>
+    <p>
+      Concurrently, SenseVoice-Small generates timestamped transcripts aligned to each second $t$, encoded via a multilingual sentence Transformer (<code>BGE-M3</code>) into semantic embeddings $\mathbf{l}(t) \in \mathbb{R}^{1024}$. From these streams, five compact second-level channels are extracted:
+    </p>
+
+    <h3>Channel 28: Mean Prosodic Engagement Energy $\bar{E}_{\text{pros}}$</h3>
+    <p>Video-level mean vocal energy intensity across active speech seconds, capturing sustained vocal projection:</p>
+    <div class="formula-box">
+      $$
+      \bar{E}_{\text{pros}} = \frac{1}{T} \sum_{t=1}^{T} \tilde{E}_{\text{core}}(t).
+      $$
+    </div>
+
+    <h3>Channel 29: Localized Acoustic Saliency Pulse $P_{\text{sal}}(t)$</h3>
+    <p>Captures abrupt vocal emphasis, pitch/energy bursts, and dynamic prosodic contrast relative to the speaker's local baseline:</p>
+    <div class="formula-box">
+      $$
+      P_{\text{sal}}(t) = \max\!\left(0, \; \frac{E_{\text{core}}(t) - \mu_{E}}{\sigma_{E} + \epsilon}\right) \cdot \left(1 + \frac{|\Delta F_0(t)|}{\bar{F}_0 + \epsilon}\right),
+      $$
+    </div>
+    <p>where $\mu_E, \sigma_E$ denote the video-level mean and standard deviation of vocal-band energy and $\Delta F_0(t)$ denotes local fundamental frequency excursion.</p>
+
+    <h3>Channel 30: Time-Varying Semantic Intensity $I_{\text{sem}}(t)$</h3>
+    <p>Measures instantaneous informational novelty and semantic saliency at second $t$ as the cosine distance between the current utterance embedding $\mathbf{l}(t)$ and the video's central topical centroid $\bar{\mathbf{l}} = \frac{1}{T}\sum_{t'=1}^T \mathbf{l}(t')$, weighted by spoken token density $\rho_{\text{tok}}(t)$:</p>
+    <div class="formula-box">
+      $$
+      I_{\text{sem}}(t) = \rho_{\text{tok}}(t) \cdot \left( 1 - \frac{\mathbf{l}(t)^\top \bar{\mathbf{l}}}{\|\mathbf{l}(t)\|_2 \|\bar{\mathbf{l}}\|_2 + \epsilon} \right).
+      $$
+    </div>
+
+    <h3>Channel 31: Opening 5-Second Hook Semantic Intensity $H_{\text{sem}}^{(5)}$</h3>
+    <p>Quantifies the upfront informational hook strength during the critical first $t_{\text{hook}} = \min(5, T)$ seconds:</p>
+    <div class="formula-box">
+      $$
+      H_{\text{sem}}^{(5)} = \frac{1}{\min(5, T)} \sum_{t=1}^{\min(5, T)} I_{\text{sem}}(t).
+      $$
+    </div>
+
+    <h3>Channel 32: Prosodic Pacing Dispersion $\sigma_{\text{pros}}$</h3>
+    <p>Measures temporal irregularity in vocal delivery pacing (standard deviation of per-second vocal-band energy / syllabic rate across the video, where excessive dispersion reflects erratic, disjointed pacing):</p>
+    <div class="formula-box">
+      $$
+      \sigma_{\text{pros}} = \sqrt{ \frac{1}{T} \sum_{t=1}^{T} \left( \tilde{E}_{\text{core}}(t) - \bar{E}_{\text{pros}} \right)^2 }.
+      $$
+    </div>
+  </section>
+
+  <!-- Section 6 -->
+  <section class="card" id="sec-sync">
+    <h2>6. Video-Level Cross-Modal Synchronization &amp; Regression Predictors</h2>
+    <p>
+      For the cross-modal econometric regressions (Table 1 in the main paper), time-varying trajectories are aggregated into video-level predictors alongside cross-modal temporal alignment metrics:
+    </p>
+    <ul>
+      <li><strong>Hook Macroscopic Visual Predictors:</strong> Mean facial RMS contrast and opponent colorfulness over the opening $3$-second hook window:
+        $$
+        \sigma_{\text{face}}^{\text{hook}} = \frac{1}{\min(3, T)} \sum_{t=1}^{\min(3, T)} \sigma_{\text{face}}(t), \qquad C_{\text{color}}^{\text{hook}} = \frac{1}{\min(3, T)} \sum_{t=1}^{\min(3, T)} C_{\text{color}}(t).
+        $$
+      </li>
+      <li><strong>Full-Video Visual &amp; Semantic Aggregations:</strong>
+        $$
+        W_{\text{skin}} = \frac{1}{T}\sum_{t=1}^{T} W_{\text{skin}}(t), \qquad \bar{S}_{\text{sem}} = \frac{1}{T}\sum_{t=1}^{T} I_{\text{sem}}(t), \qquad d_{T,r}^{\text{mean}} = \frac{1}{T}\sum_{t=1}^{T} d_{T,r}^{\text{mean}}(t) \;\; (r \in \{\text{naso}, \text{eye}\}).
+        $$
+      </li>
+      <li><strong>Semantic&ndash;Expression Peak Coincidence Rate ($R_{\text{sync}}$):</strong> Let $\mathcal{P}_{\text{sem}} = \{t : I_{\text{sem}}(t) \ge Q_{0.75}(I_{\text{sem}})\}$ denote high-saliency semantic peak seconds, and let $\mathcal{P}_{\text{expr}} = \{t : d_{T,\text{global}}^{\text{mean}}(t) \ge Q_{0.75}(d_{T,\text{global}}^{\text{mean}})\}$ denote facial micro-expression burst seconds. Allowing a $\pm 1\,\text{s}$ physiological audiovisual lag tolerance, the peak coincidence rate is:
+        <div class="formula-box">
+          $$
+          R_{\text{sync}} = \frac{1}{|\mathcal{P}_{\text{sem}}|} \sum_{t \in \mathcal{P}_{\text{sem}}} \mathbb{I}\!\left( \exists\, t' \in \mathcal{P}_{\text{expr}} \text{ s.t. } |t' - t| \le 1 \right) \in [0, 1].
+          $$
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Section 7 -->
+  <section class="card" id="sec-broll">
+    <h2>7. Prescriptive Diagnosis &amp; Constrained B-Roll Scheduler</h2>
+    <p>
+      To translate the $33$-dimensional trajectory $\mathbf{x}(t) \in \mathbb{R}^{33}$ into actionable editing guidance, each channel $j \in \{1,\dots,33\}$ is standardized against the empirical mean $\mu_j^{\text{good}}$ and standard deviation $\sigma_j^{\text{good}}$ of $\textsc{Good}$-tier training videos and polarity-aligned via $d_j \in \{+1, -1\}$:
+    </p>
+    <div class="formula-box">
+      $$
+      z_j(t) = d_j \cdot \frac{x_j(t) - \mu_j^{\text{good}}}{\sigma_j^{\text{good}}}, \qquad S(t) = \sum_{j=1}^{33} w_j \operatorname{clip}\!\left(z_j(t), -3, 3\right),
+      $$
+    </div>
+    <p>
+      where $\sum_{j=1}^{33} w_j = 1$ ($0.32$ acoustic&ndash;semantic, $0.32$ macroscopic visual, and $0.36$ facial QC channels). Channels with $z_j(t) &lt; -1.0$ generate localized corrective recommendations ranked by deficiency priority $w_j(-1.0 - z_j(t))$. Seconds falling below the composite threshold $S(t) &lt; -0.35$ yield cutaway gain $g(t) = \max(0, -0.35 - S(t))$. Given a creator-specified minimum A-roll retention ratio $\rho_A \in [0, 1]$, dynamic programming solves:
+    </p>
+    <div class="formula-box">
+      $$
+      \max_{\{[s_k, e_k)\}_{k=1}^{K}} \sum_{k=1}^{K} \sum_{t=s_k}^{e_k - 1} g(t) \quad \text{s.t.} \quad
+      \begin{cases}
+      \sum_{k=1}^{K} (e_k - s_k) \le \lfloor (1 - \rho_A) T \rfloor, &amp; \text{(A-roll retention budget)} \\
+      2\,\text{s} \le e_k - s_k \le 5\,\text{s}, &amp; \text{(cutaway duration bounds)} \\
+      s_{k+1} - e_k \ge 3\,\text{s}, &amp; \text{(minimum A-roll re-engagement gap)} \\
+      s_1 &gt; 2\,\text{s}. &amp; \text{(opening hook protection)}
+      \end{cases}
+      $$
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Videolytics-Health Technical Appendix &bull; Generated for Online Supplementary Hosting
+</footer>
+
+</body>
+</html>
